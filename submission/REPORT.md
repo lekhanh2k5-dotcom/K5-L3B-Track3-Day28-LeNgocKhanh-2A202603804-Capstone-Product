@@ -18,7 +18,7 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = giong_noi, anh_phieu, tri_thuc, tri_nho, hanh_dong (cả 5; 7/26 ca trượt)
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
@@ -38,11 +38,11 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 27 | _(điền)_ | _(điền)_ |
+| CONTRACT | 6 | _(điền)_ | _(điền)_ |
+| KNOW | 6 | _(điền)_ | _(điền)_ |
+| DECIDE | 21 | _(điền)_ | _(điền)_ |
+| ACT | 3 | _(điền)_ | _(điền)_ |
 
 - `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
