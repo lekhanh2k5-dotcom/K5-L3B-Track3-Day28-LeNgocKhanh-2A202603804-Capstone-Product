@@ -18,7 +18,7 @@
     "readiness.py": "3203b376ec540e2c1a7d5880a2b837a79cecf2aff60d7a6ac1b51165259f75bd",
     "act.py": "a33fa2f3e666b5b0b2b198f1d97e0aa8940fa1bbae4bb87f6fe4120ed32c238a",
     "decide.py": "149be38d2dbcb42cdfd827922bef0e6785b5a22aee3a436842495234a21ec0a1",
-    "knowledge.py": "736f8e8dcedd8952b044be78d99c27ab4624e2e4477754e736b98061e59f96c8",
+    "knowledge.py": "06f6ca75a934ea413ccfd5a78820eb65114b2b07b684e5ccd91ac8a447cf51f5",
     "memory.py": "527077f5c424adfe55faa8fcb5f5921638c7ac20ab3cfa1dd28c62b08d4a830a",
     "receipt.py": "8143671aa35cfc8c008c85e2ba57facb5c590e6a55f8fb37905481847d86b867",
     "voice.py": "a6425fe7aca3fc28aebe761e7a0e856a61e61034ccb243f47c4c5ef3ca228602"

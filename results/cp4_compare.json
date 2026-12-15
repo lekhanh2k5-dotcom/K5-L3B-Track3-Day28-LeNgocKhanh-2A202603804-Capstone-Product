@@ -2,12 +2,12 @@
   "same_manifest": true,
   "paired": {
     "both_pass": 19,
-    "both_fail": 5,
-    "fixed": 16,
+    "both_fail": 2,
+    "fixed": 19,
     "broken": 0
   },
-  "mcnemar_p": 3.1e-05,
-  "delta_pass_hat_k": 0.4,
-  "delta_cost_per_solved_vnd": -4.1092,
+  "mcnemar_p": 4e-06,
+  "delta_pass_hat_k": 0.475,
+  "delta_cost_per_solved_vnd": -4.7048,
   "regressed_cases": []
 }
