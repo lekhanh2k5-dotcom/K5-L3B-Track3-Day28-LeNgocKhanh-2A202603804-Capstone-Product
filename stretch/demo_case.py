@@ -49,8 +49,8 @@ def main(argv=None) -> int:
     show("memory", s.get("memory"))
     d = dict(s.get("decision") or {})
     prop = d.pop("proposal", None) or {}
-    show("decision (code)", d)
-    show("model đề xuất (chỉ diễn giải)", {k: prop.get(k) for k in ("amount", "pre_approved", "model_amount", "model_agrees")
+    show("decision", d)
+    show("model đề xuất" + ("" if a.v0 else " (bản cuối: chỉ diễn giải, code tính tiền)"), {k: prop.get(k) for k in ("amount", "pre_approved", "model_amount", "model_agrees")
                                          if k in prop})
     show("tool_requests", s.get("tool_requests"))
     show("final_state (checker đọc ở đây)", t["final_state"])

@@ -38,4 +38,5 @@ python run.py contracts
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+- Video (2:56, nhịp 1–5 kèm câu hỏi mạng đứt): https://github.com/lekhanh2k5-dotcom/K5-L3B-Track3-Day28-LeNgocKhanh-2A202603804-Capstone-Product/blob/main/submission/demo_d28.mp4
+- Cách làm: video dựng tự động từ đầu ra **thật** của các lệnh trong mục "Lệnh chạy live" (`stretch/demo_case.py` cho C-004, C-024, C-013 bản v0 và bản cuối; `run.py all`), chạy lại lúc dựng, có phụ đề giải thích cho từng nhịp; không có giọng nói. Tệp nằm trong repo tại `submission/demo_d28.mp4`.
