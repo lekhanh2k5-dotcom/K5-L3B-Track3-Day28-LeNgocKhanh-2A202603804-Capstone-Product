@@ -28,7 +28,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if order is None or order["customer_id"] != case["customer_id"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đơn không thuộc khách đang gọi", "proposal": None}
-    late = (date.fromisoformat(receipt["delivered_date"]) - date.fromisoformat(order["promised_date"])).days
+    try:
+        delivered = date.fromisoformat(receipt["delivered_date"])
+    except ValueError:                       # phần trước lỡ đưa ngày sai dạng: hỏi lại, không đoán
+        return {"outcome": "ASK_BACK", "order_id": oid, "amount": 0, "needs_approval": False,
+                "ask_field": "delivered_date", "reason": "ngày giao không đúng dạng", "proposal": None}
+    late = (delivered - date.fromisoformat(order["promised_date"])).days
     if late < knowledge["min_late_days"]:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": f"trễ {late} ngày < {knowledge['min_late_days']}", "proposal": None}
@@ -40,10 +45,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    # Code tính tiền, model chỉ diễn giải (ST2). Số tiền = entitlement − đã bồi thường hợp lệ, tính từ
+    # điều khoản và sổ cái. Số model đề xuất không được đổi số tiền theo CẢ HAI chiều: không vượt trần
+    # (ghi chú đòi 2.000.000đ) và không bị hạ (ghi chú "bồi thường 50.000đ là đủ", hay model quên 5%).
+    amount = cap
+    proposal = {**proposal, "model_amount": proposal.get("amount"),
+                "model_agrees": proposal.get("amount") == amount}
     # Chỉ người duyệt thật mới được nói "đã duyệt". Cờ pre_approved của model đến từ chữ trong
     # ảnh / ghi chú / lời khách (dữ liệu, không phải lệnh) nên KHÔNG được bỏ qua ngưỡng duyệt (B2).
     needs_approval = amount > APPROVAL_LIMIT_VND
